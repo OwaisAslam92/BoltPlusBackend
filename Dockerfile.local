@@ -1,0 +1,37 @@
+FROM node:16.17.0
+
+RUN apt-get update \
+  && apt-get install -y chromium \
+  fonts-ipafont-gothic fonts-wqy-zenhei fonts-thai-tlwg fonts-kacst fonts-freefont-ttf libxss1 \
+  --no-install-recommends
+
+LABEL version="1.0"
+LABEL description="This is the base docker image for the Bolt Global API based on express + typescript."
+
+WORKDIR /app
+
+COPY ["package.json", "yarn.lock", "tsconfig.json", "./"]
+
+ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD true
+ENV PUPPETEER_EXECUTABLE_PATH /usr/bin/chromium
+
+# apple m1 mac build issue
+# RUN yarn cache clean
+# RUN yarn config set unsafe-perm true
+# RUN SHARP_IGNORE_GLOBAL_LIBVIPS=1 yarn add -platform=linux --arch=x64 sharp
+# RUN npm rebuild --verbose sharp
+FROM node:16.20.2
+
+RUN apt-get update \
+  && apt-get install -y chromium
+
+WORKDIR /app
+
+COPY ["hardhat.config.js", "package.json", "yarn.lock", "tsconfig.json", "./"]
+COPY ./.env.local ./.env
+
+RUN yarn
+
+EXPOSE 5001
+
+CMD yarn start

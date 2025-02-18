@@ -1,0 +1,16 @@
+export enum CMS_SECSIONS {
+  DASHBOARD = 'dashboard',
+  USER = 'users',
+  TRANSACTION = 'transactions',
+  CAMPAIGN = 'campaigns',
+  CHANNEL = 'channels',
+  CHANNEL_CATEGORY = 'categories',
+  RADIO_STATION = 'radiostations',
+  TAG = 'tags',
+  EPG = 'epgs',
+  GIFT = 'gifts',
+  ADVERTISEMENT = 'advertisements',
+  TOKEN = 'tokens',
+  USER_TRACK_OBJECT = 'usertracks',
+  ADMIN_USER = 'managers',
+}

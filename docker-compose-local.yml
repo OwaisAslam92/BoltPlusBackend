@@ -1,0 +1,51 @@
+version: "3"
+
+services:
+  redis-server:
+    image: "redis"
+    networks:
+      - es-net
+  api:
+    env_file: ./.env.local
+    build:
+      context: .
+      dockerfile: ./Dockerfile.local
+    image: "bolt-api"
+    volumes:
+      - ./src:/app/src
+      - /var/log/bolt:/var/log/bolt
+    ports:
+      - "5001:5001"
+    links:
+      - "redis-server"
+    networks:
+      - es-net
+    depends_on:
+      - redis-server
+      - elasticsearch
+  elasticsearch:
+    container_name: es-container
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.17.6
+    environment:
+      - xpack.security.enabled=false
+      - "discovery.type=single-node"
+      - "ES_JAVA_OPTS=-Xms2g -Xmx2g"
+    networks:
+      - es-net
+    ports:
+      - 9200:9200
+  kibana:
+    container_name: kb-container
+    image: docker.elastic.co/kibana/kibana:7.17.6
+    environment:
+      - ELASTICSEARCH_HOSTS=http://es-container:9200
+    networks:
+      - es-net
+    depends_on:
+      - elasticsearch
+    ports:
+      - 5601:5601
+
+networks:
+  es-net:
+    driver: bridge

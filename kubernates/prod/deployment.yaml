@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: boltplus-api
+  namespace: default
+  labels:
+    app: boltplus-api
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 50%
+  selector:
+    matchLabels:
+      app: boltplus-api
+  template:
+    metadata:
+      labels:
+        app: boltplus-api
+    spec:
+      containers:
+        - name: boltplus-api
+          image: 298640365990.dkr.ecr.ap-southeast-1.amazonaws.com/boltplus-api:{{SHORTHASH}}
+          envFrom:
+            - configMapRef:
+                name: bolt-env
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+          args: ["yarn", "run", "prod"]
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            successThreshold: 1
+          volumeMounts:
+            - name: log-volume
+              mountPath: /var/log/bolt
+      volumes:
+        - name: log-volume
+          persistentVolumeClaim:
+            claimName: log-volume
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: boltplus-api
+  annotations:
+    alb.ingress.kubernetes.io/healthcheck-path: /
+spec:
+  type: NodePort
+  ports:
+    - port: 5000
+      name: boltplus-api
+  selector:
+    app: boltplus-api

@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: boltplus-api-worker
+  namespace: default
+  labels:
+    app: boltplus-api-worker
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 50%
+  selector:
+    matchLabels:
+      app: boltplus-api-worker
+  template:
+    metadata:
+      labels:
+        app: boltplus-api-worker
+    spec:
+      containers:
+        - name: boltplus-api-worker
+          image: 298640365990.dkr.ecr.ap-southeast-1.amazonaws.com/boltplus-api:{{SHORTHASH}}
+          envFrom:
+            - configMapRef:
+                name: bolt-env
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5002
+          args: ["yarn", "run", "worker"]
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 5002
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            successThreshold: 1
+          volumeMounts:
+            - name: log-volume
+              mountPath: /var/log/bolt
+      volumes:
+        - name: log-volume
+          persistentVolumeClaim:
+            claimName: log-volume
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: boltplus-api-worker
+  annotations:
+    alb.ingress.kubernetes.io/healthcheck-path: /
+spec:
+  type: NodePort
+  ports:
+    - port: 5002
+      name: boltplus-api-worker
+  selector:
+    app: boltplus-api-worker
