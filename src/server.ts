@@ -1,4 +1,11 @@
-import 'dotenv/config';
+// import 'dotenv/config';
+// import dotenv from 'dotenv';
+import * as dotenv from "dotenv";
+dotenv.config(); // Ensure dotenv is initialized
+
+// console.log("DEBUG - ENV FILE LOADED");
+// console.log("DEBUG - REDIS_URL:", process.env.REDIS_URL);
+
 import * as http from 'http';
 import * as JSONBigInt from 'json-bigint';
 import 'reflect-metadata';
