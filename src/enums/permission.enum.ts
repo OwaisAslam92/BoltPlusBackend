@@ -25,6 +25,7 @@ export enum ADMIN_ENDPOINT {
   CACHES = 'caches',
   WHITELIST_TOKENS = 'whitelisttokens',
   MANAGEMENT = 'management',
+  PRODUCT_TWO = "PRODUCT_TWO",
 }
 
 export enum OPEN_ENDPOINT {

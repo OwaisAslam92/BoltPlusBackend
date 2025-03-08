@@ -16,6 +16,7 @@ export * from './epg.interface';
 export * from './program.interface';
 export * from './carousel.interface';
 export * from './advertisement.interface';
+export * from './productTwo.interface'; // Added by Abdul - 03/09/2025
 export * from './verification.interface';
 export * from './video.interface';
 export * from './vod.interface';

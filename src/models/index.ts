@@ -18,6 +18,7 @@ export { default as epgModel } from './epg.model';
 export { default as radioStationModel } from './radioStation.model';
 export { default as nftProfileModel } from './nftProfile.model';
 export { default as advertisementModel } from './advertisement.model';
+export { default as productTwoModel } from './productTwo.model'; // Added by Abdul - 03/09/2025
 export { default as userTrackObjectModel } from './userTrackObject.model';
 export { default as userTrackModel } from './userTrack.model';
 export { default as tokenModel } from './token.model';

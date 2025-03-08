@@ -22,6 +22,7 @@ export * from './epg.dto';
 export * from './radioStation.dto';
 export * from './nftProfile.dto';
 export * from './advertisement.dto';
+export * from './productTwo.dto'; // Added by Abdul - 03/03/2025
 export * from './userTrackObject.dto';
 export * from './userTrack.dto';
 export * from './token.dto';
